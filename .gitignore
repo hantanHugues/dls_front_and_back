@@ -6,19 +6,65 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
-backend
-node_modules
-dist
-dist-ssr
+
+# Dependencies - Ignorer seulement les node_modules dans chaque sous-dossier
+*/node_modules/
+node_modules/
+
+# Production builds
+dist/
+build/
+dist-ssr/
+*/dist/
+*/build/
+
+# Environment variables - Garder les .env.example mais ignorer les vrais .env
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 *.local
+
+# Mais permettre les fichiers .env.example
+!.env.example
+
+# Cache et fichiers temporaires
+.cache/
+.parcel-cache/
+.nyc_output/
+coverage/
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
-.idea
+!.vscode/settings.json
+.idea/
 .DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# OS generated files
+Thumbs.db
+.DS_Store?
+ehthumbs.db
+Icon?
+
+# Runtime et processus
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Uploads et fichiers temporaires
+uploads/
+temp/
+tmp/
+
+# Base de données locale (si applicable)
+*.sqlite
+*.sqlite3
+*.db
